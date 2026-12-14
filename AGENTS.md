@@ -6,7 +6,7 @@ Repo-specific guidance for agents working in `koko-analytics`.
 
 - Do not revert unrelated user changes.
 - Prefer the smallest correct change.
-- Treat `assets/js/src/*.js` as source; `assets/js/*.js` is generated and must be rebuilt with `npm run build`.
+- Edit `assets/js/src/*.js` and rebuild generated `assets/js/*.js` with `npm run build`.
 - After code changes, run the relevant validation commands before reporting completion.
 - If validation fails, fix it and rerun, or clearly report the failure.
 
@@ -31,8 +31,7 @@ Use the narrowest useful checks first.
 
 ## Project Notes
 
-- Frontend tracking source is `assets/js/src/`; built output is `assets/js/`.
 - `assets/js/script.js` is printed inline from `src/Script_Loader.php`.
-- `bin/check-php-syntax` skips `vendor/` and `node_modules/`.
+- `composer check-syntax` uses the command in `composer.json`, which excludes `vendor/`.
 
 - If built assets are committed, include both source and rebuilt output.
